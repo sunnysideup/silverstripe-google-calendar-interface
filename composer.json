@@ -18,7 +18,7 @@
     }
   ],
   "require": {
-    "php": ">=5.5.0",
+    "php": "^8.3",
     "google/apiclient": "^2.0",
     "silverstripe/recipe-cms": "^6.0"
   },
