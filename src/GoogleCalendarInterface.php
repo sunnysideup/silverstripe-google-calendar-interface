@@ -134,7 +134,7 @@ class GoogleCalendarInterface extends GoogleInterface
         }
 
         if (isset($eventAttributes['description'])) {
-            $event->setLocation($eventAttributes['description']);
+            $event->setDescription($eventAttributes['description']);
         }
 
         if (isset($eventAttributes['start'])) {
