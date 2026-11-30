@@ -39,8 +39,8 @@ class GoogleCalendarInterface extends GoogleInterface
          * Google_Service_Calendar::CALENDAR
          * if you want read/write access to the calendar
          */
-        $this->scopes = implode(' ', [\Google_Service_Calendar::CALENDAR]);
-        $this->google_service_calendar = new \Google_Service_Calendar($this);
+        $this->scopes = implode(' ', [Google_Service_Calendar::CALENDAR]);
+        $this->google_service_calendar = new Google_Service_Calendar($this);
     }
 
     /**
@@ -98,11 +98,11 @@ class GoogleCalendarInterface extends GoogleInterface
      */
     public function addCalendarEvent($eventAttributes, $calendarID = 'primary')
     {
-        $event = new \Google_Service_Calendar_Event($eventAttributes);
+        $event = new Google_Service_Calendar_Event($eventAttributes);
 
         try {
             $event = $this->google_service_calendar->events->insert($calendarID, $event);
-        } catch (Exception $exception) {
+        } catch (Exception) {
             return false;
         }
 
@@ -120,7 +120,7 @@ class GoogleCalendarInterface extends GoogleInterface
     {
         try {
             $event = $this->google_service_calendar->events->get($calendarID, $eventID);
-        } catch (Exception $e) {
+        } catch (Exception) {
             //should we provide some actual feedback here or just return false?
             return false;
         }
@@ -134,7 +134,7 @@ class GoogleCalendarInterface extends GoogleInterface
         }
 
         if (isset($eventAttributes['description'])) {
-            $event->setLocation($eventAttributes['description']);
+            $event->setDescription($eventAttributes['description']);
         }
 
         if (isset($eventAttributes['start'])) {
@@ -163,7 +163,7 @@ class GoogleCalendarInterface extends GoogleInterface
     {
         try {
             $event = $this->google_service_calendar->events->get($calendarID, $eventID);
-        } catch (Exception $e) {
+        } catch (Exception) {
             //should we provide some actual feedback here or just return false?
             return false;
         }
@@ -179,7 +179,7 @@ class GoogleCalendarInterface extends GoogleInterface
     {
         try {
             $event = $this->google_service_calendar->events->delete($calendarID, $eventID);
-        } catch (Exception $e) {
+        } catch (Exception) {
             return false;
         }
 

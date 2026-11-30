@@ -100,8 +100,7 @@ class GoogleInterface extends Google_Client
                 $accessTokenUpdated['refresh_token'] = $refreshTokenSaved;
 
                 //Set the new acces token
-                $accessToken = $refreshTokenSaved;
-                $this->setAccessToken($accessToken);
+                $this->setAccessToken($accessTokenUpdated);
 
                 if (null !== $accessTokenUpdated) {
                     file_put_contents($credential_file, json_encode($accessTokenUpdated));
