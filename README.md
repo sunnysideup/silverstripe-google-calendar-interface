@@ -8,13 +8,13 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/google-calendar-interface/d/monthly)](https://packagist.org/packages/sunnysideup/google-calendar-interface)
 
 
-## Documentation
+## TL;DR
 
+Google Calendar Connector
 
+### inspiration
 
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/google-calendar-interface/classes.xhtml)
+https://packagist.org/packages/bpineda/google-calendar-connect-class
 
 
 ## Requirements
